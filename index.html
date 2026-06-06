@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherWear AI — Twój Stylista Pogodowy</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="bg-layer"></div>
+<div class="noise-overlay"></div>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <span class="logo-icon">☁</span>
+            <span class="logo-text">WeatherWear</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <button class="nav-btn active" onclick="setMode('chat')" title="Czat">
+                <span class="nav-icon">💬</span>
+                <span class="nav-label">Czat</span>
+            </button>
+            <button class="nav-btn" onclick="setMode('weather')" title="Pogoda">
+                <span class="nav-icon">🌡</span>
+                <span class="nav-label">Pogoda</span>
+            </button>
+            <button class="nav-btn" onclick="setMode('history')" title="Historia">
+                <span class="nav-icon">📋</span>
+                <span class="nav-label">Historia</span>
+            </button>
+            <button class="nav-btn" onclick="toggleDarkMode()" title="Motyw" id="theme-btn">
+                <span class="nav-icon" id="theme-icon">🌙</span>
+                <span class="nav-label">Motyw</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="clear-btn" onclick="clearHistory()">Wyczyść historię</button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="chat-header">
+            <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="header-info">
+                <div class="bot-avatar">
+                    <span>🤖</span>
+                    <span class="status-dot"></span>
+                </div>
+                <div class="header-text">
+                    <h1>WeatherWear AI</h1>
+                    <p class="status-text">Zawsze gotowy doradzić</p>
+                </div>
+            </div>
+            <div class="header-weather" id="header-weather">
+                <span class="hw-city" id="hw-city">—</span>
+                <span class="hw-temp" id="hw-temp">—°C</span>
+            </div>
+        </header>
+
+        <!-- PANELS -->
+        <div class="panel" id="panel-chat">
+            <div class="chat-box" id="chat-box" role="log" aria-live="polite" aria-label="Historia czatu">
+                <!-- Messages injected here -->
+            </div>
+
+            <!-- QUICK CHIPS -->
+            <div class="quick-chips" id="quick-chips">
+                <button class="chip" onclick="sendQuick('Jest 5°C i pada deszcz')">🌧 5°C + deszcz</button>
+                <button class="chip" onclick="sendQuick('Słonecznie, 28°C')">☀️ 28°C słońce</button>
+                <button class="chip" onclick="sendQuick('Śnieżyca i mróz -10°C')">❄️ -10°C śnieg</button>
+                <button class="chip" onclick="sendQuick('Wietrzny dzień, 15°C')">💨 15°C wiatr</button>
+            </div>
+
+            <!-- INPUT AREA -->
+            <div class="input-area">
+                <div class="input-wrapper">
+                    <textarea
+                        id="user-input"
+                        placeholder="Opisz pogodę lub podaj miasto... (np. 'Warszawa, 8°C, mgła')"
+                        rows="1"
+                        onkeydown="handleKey(event)"
+                        oninput="autoResize(this)"
+                        aria-label="Wiadomość do bota"
+                    ></textarea>
+                    <button class="send-btn" onclick="sendMessage()" aria-label="Wyślij">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </div>
+                <p class="input-hint">Naciśnij Enter aby wysłać • Shift+Enter = nowa linia</p>
+            </div>
+        </div>
+
+        <div class="panel hidden" id="panel-weather">
+            <div class="weather-panel">
+                <h2>Sprawdź pogodę dla miasta</h2>
+                <div class="city-search">
+                    <input type="text" id="city-input" placeholder="Wpisz nazwę miasta..." aria-label="Miasto">
+                    <button onclick="fetchWeather()" class="search-btn">Sprawdź</button>
+                </div>
+                <div class="weather-result" id="weather-result">
+                    <p class="hint-text">Wpisz miasto, aby sprawdzić pogodę i otrzymać rekomendacje ubioru.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel hidden" id="panel-history">
+            <div class="history-panel">
+                <h2>Historia rozmów</h2>
+                <div id="history-list"></div>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
